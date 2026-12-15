@@ -1,0 +1,22 @@
+{
+	"folders": [
+		{
+			"path": "."
+		},
+		{
+			"path": "../5_互動簡報與互動書"
+		},
+		{
+			"path": "../4_資安分支情境"
+		},
+		{
+			"path": "../3_數圓圈"
+		},
+		{
+			"path": "../2_聲音的秘密"
+		}
+	],
+	"settings": {
+		"liveServer.settings.multiRootWorkspaceName": "1_知識樹測驗"
+	}
+}

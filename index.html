@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>知識樹測驗</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>國中英語題目測驗</h1>
+  <select id="difficulty">
+    <option value="easy">簡單</option>
+    <option value="hard">困難</option>
+  </select>
+</header>
+<main id="app">
+  <section id="h5p-area"><div id="h5p-container"></div></section>
+  <section id="p5-area"></section>
+  <section id="answer-info"></section>
+</main>
+<script src="lib/p5.min.js"></script>
+<script src="h5p-player/main.bundle.js"></script>
+<script>
+// 老師已寫好：載入 H5P（不要改這一段，除非需求卡要你加 customCss 或 contentUserData）
+const H5P_PATH = 'h5p/quiz';
+window.h5pReady = (async () => {
+  const el = document.getElementById('h5p-container');
+  try {
+    const ok = await fetch(H5P_PATH + '/h5p.json').then(r => r.ok).catch(() => false);
+    if (!ok) { el.innerHTML = '<p class="warn">找不到 ' + H5P_PATH + '/h5p.json：請確認老師的 H5P 內容已放進 h5p 資料夾，並用 Live Server 開啟（不能直接點兩下開檔）。</p>'; return null; }
+    await new H5PStandalone.H5P(el, {
+      h5pJsonPath: H5P_PATH,
+      frameJs: 'h5p-player/frame.bundle.js',
+      frameCss: 'h5p-player/styles/h5p.css'
+    });
+    return el.querySelector('iframe');
+  } catch (e) { el.innerHTML = '<p class="warn">H5P 載入失敗：' + e.message + '</p>'; return null; }
+})();
+</script>
+<script src="bridge.js"></script>
+<script src="sketch.js"></script>
+</body>
+</html>
